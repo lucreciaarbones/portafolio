@@ -1,0 +1,217 @@
+/* =========================================================
+   1. COLORES Y TIPOGRAFÍAS
+   Cambiá los valores acá y se actualiza toda la página.
+   ========================================================= */
+:root {
+  /* Colores de tu paleta */
+  --salvia: #858549;               /* verde salvia: detalles, títulos, sección de contacto */
+  --rosa: #C69A97;                 /* rosa empolvado: bloques de imagen y subrayados */
+  --greige: #CCC6B9;               /* beige grisáceo: bordes suaves */
+  --blanco: #FFF6FC;               /* blanco pálido: inicio, tarjetas y letra sobre salvia */
+
+  /* Tonos que sumé para que las letras se lean bien */
+  --crema: #F2EEE5;                /* versión clara de tu beige, para fondos grandes */
+  --rosa-texto: #A4595A;           /* rosa más profundo, para las letras del inicio */
+  --salvia-oscuro: #858549;        /* franja del logo y pie */
+  --tinta: #2E2F17;                /* verde casi negro, para los párrafos */
+
+  --ancho: 1000px;                 /* ancho máximo del contenido */
+  --lateral: max(24px, calc((100% - var(--ancho)) / 2));  /* centra el contenido pero deja los fondos a pantalla completa */
+  --grande: clamp(1.25rem, 2.6vw, 1.5rem);                /* tamaño del texto de contacto y de su botón */
+
+  --titulos: "Bowlby One", Georgia, serif;
+  --texto: "Mitr", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--tinta);
+  background: var(--crema);
+}
+
+h1, h2, h3 {
+  font-family: var(--titulos);
+  font-weight: 400;                /* Bowlby One ya es gruesa: no hay que engordarla */
+  color: var(--salvia);
+  line-height: 1.1;
+  margin: 0;
+}
+
+::selection { background: var(--rosa); color: var(--tinta); }
+:focus-visible { outline: 3px solid var(--salvia); outline-offset: 3px; }
+
+/* El <main> no limita el ancho: cada sección centra su propio contenido */
+main.contenedor { max-width: none; margin: 0; padding: 0; }
+
+section { padding: 88px var(--lateral); }
+
+h2 {
+  font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 4px solid var(--salvia);
+  display: inline-block;
+}
+
+/* =========================================================
+   2. PRESENTACIÓN (franja con el logo arriba + frase debajo)
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding-top: 120px;              /* alto de la franja + aire (si cambiás el alto de la franja, cambiá este número) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--blanco);
+}
+
+/* El logo del HTML (<img>) se convierte en una franja pegada arriba,
+   del mismo tono que el pie de página */
+.hero img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 96px;                    /* alto de la franja */
+  padding: 8px;                    /* aire alrededor del logo: menos padding = logo más grande */
+  object-fit: contain;             /* el logo se ajusta sin deformarse */
+  background: var(--salvia-oscuro);
+  /* Si tu logo es oscuro y no se ve sobre la franja, sacá las barras de abajo
+     para volverlo blanco:
+  filter: brightness(0) invert(1);
+  */
+}
+
+/* Letras del inicio en tonos rosados */
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  max-width: 20ch;
+  color: var(--rosa-texto);
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  max-width: 38ch;
+  margin: 28px 0 0;
+  color: var(--rosa-texto);
+}
+
+/* =========================================================
+   3. PORTAFOLIO
+   ========================================================= */
+#proyectos { background: var(--crema); }
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.proyecto {
+  background: var(--blanco);
+  border: 2px solid var(--salvia);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Bloque rosa que reemplaza a la imagen del proyecto.
+   Con una foto real: <div class="imagen"><img src="images/foto.jpg" alt="..."></div> */
+.imagen {
+  aspect-ratio: 4 / 3;
+  background: var(--rosa);
+}
+.imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.proyecto .texto { padding: 20px 22px 24px; }
+.proyecto h3 { font-size: 1.3rem; margin: 12px 0 10px; }
+.proyecto p { margin: 0 0 14px; }
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 12px;
+  background: var(--salvia);
+  color: var(--blanco);
+  border-radius: 999px;
+  font-size: .85rem;
+}
+
+.proyecto a {
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--salvia);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.proyecto a:hover { text-decoration-color: var(--rosa); }
+
+/* =========================================================
+   4. SOBRE MÍ
+   ========================================================= */
+#sobre-mi { background: var(--blanco); }
+#sobre-mi p { max-width: 62ch; margin: 0 0 18px; }
+
+/* =========================================================
+   5. CONTACTO Y PIE (fondo salvia, letra clara, todo centrado)
+   ========================================================= */
+#contacto {
+  background: var(--salvia);
+  color: var(--blanco);
+  text-align: center;
+  padding-top: 52px;               /* bajalo para achicar más el cuadro de color */
+  padding-bottom: 52px;
+}
+#contacto h2 {
+  color: var(--blanco);
+  border-bottom-color: var(--rosa);
+  margin-bottom: 22px;
+}
+#contacto p {
+  font-size: var(--grande);
+  margin: 0 0 22px;
+}
+
+.boton {
+  display: inline-block;
+  padding: 14px 34px;
+  background: var(--blanco);
+  color: var(--salvia-oscuro);
+  border-radius: 4px;
+  font-size: var(--grande);        /* mismo tamaño que el texto de arriba */
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s ease;
+}
+.boton:hover { background: var(--crema); }
+.boton:active { transform: scale(1.08); }   /* se agranda al hacer clic */
+#contacto :focus-visible { outline-color: var(--blanco); }
+
+footer {
+  background: var(--salvia-oscuro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 18px var(--lateral);
+  font-size: .9rem;
+}
+footer .contenedor { max-width: none; padding: 0; }
+
+/* =========================================================
+   6. CELULAR Y PREFERENCIAS
+   ========================================================= */
+@media (max-width: 600px) {
+  section { padding-top: 60px; padding-bottom: 60px; }
+  #contacto { padding-top: 44px; padding-bottom: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: none; }
+}
